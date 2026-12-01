@@ -181,7 +181,9 @@ footer a{color:var(--gold2)}.footer-credit span{color:var(--gold2)}
         <div class="field-row c1"><div class="field"><label>Anything else we should know</label><textarea placeholder="Special handling, access notes, preferred pickup times..."></textarea></div></div>
         <div class="check-row"><input type="checkbox" id="sms" checked/><label for="sms">I agree to receive text messages about this shipment request.</label></div>
       </div>
-      <div class="panel-foot"><button class="btn-back" onclick="go(2)">Back</button><button class="btn-next" onclick="submit()">Submit Quote Request &rarr;</button></div>
+      <div id="qerr" role="alert" aria-live="polite" style="display:none;margin:0 32px 16px;padding:14px 16px;border:1px solid #b45a5a;color:#f1b4b4;font-size:14px;line-height:1.6"></div>
+  <input type="text" name="_gotcha" id="qgotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <div class="panel-foot"><button class="btn-back" onclick="go(2)">Back</button><button class="btn-next" id="qsubmit" onclick="submit()">Submit Quote Request &rarr;</button></div>
     </div>
     <div class="success" id="success">
       <div class="success-ring">&#10003;</div>
@@ -207,11 +209,38 @@ function go(step){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function pickT(el){document.querySelectorAll('.topt').forEach(t=>t.classList.remove('sel'));el.classList.add('sel')}
-function submit(){
-  document.querySelectorAll('.form-sec').forEach(s=>s.classList.remove('on'));
-  document.querySelectorAll('.sidebar-step').forEach(s=>s.classList.add('done'));
-  document.getElementById('success').classList.add('on');
-  window.scrollTo({top:0,behavior:'smooth'});
+const QUOTE_ENDPOINT='https://formspree.io/f/mlgkpbpk';
+function qFields(root){const out=[];root.querySelectorAll('.field').forEach(f=>{const l=f.querySelector('label'),i=f.querySelector('input,select,textarea');if(!l||!i)return;const v=(i.value||'').trim();if(v)out.push([l.textContent.trim(),v.slice(0,2000)])});return out}
+function qShowErr(m){const e=document.getElementById('qerr');e.textContent=m;e.style.display='block'}
+async function submit(){
+  const btn=document.getElementById('qsubmit'),err=document.getElementById('qerr');err.style.display='none';
+  const s3=document.getElementById('s3'),s2=document.getElementById('s2');
+  const contact=qFields(s3),name=(contact.find(x=>x[0]==='Full Name')||[])[1],email=(contact.find(x=>x[0]==='Email Address')||[])[1],phone=(contact.find(x=>x[0]==='Phone Number')||[])[1];
+  if(!name){qShowErr('Please enter your full name.');return}
+  if(!email&&!phone){qShowErr('Please enter an email address or a phone number so we can reach you.');return}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){qShowErr('Please enter a valid email address.');return}
+  if(document.getElementById('qgotcha').value){return}
+  const dyn=document.querySelector('.dyn.on'),shared=[];
+  const data={_subject:'New CCC Quote Request','Form Type':'CCC Quote Request','Shipment Type':cat||''};
+  const add=(arr)=>arr.forEach(([k,v])=>{let key=k,n=2;while(key in data){key=k+' ('+n+')';n++}data[key]=v});
+  if(dyn)add(qFields(dyn));
+  const rest=s2.cloneNode(true);rest.querySelectorAll('.dyn').forEach(d=>d.remove());add(qFields(rest));
+  const tl=document.querySelector('.topt.sel .topt-name');if(tl)data['Timeline']=tl.textContent.trim();
+  add(contact);
+  data['Text message consent']=document.getElementById('sms').checked?'Yes':'No';
+  btn.disabled=true;const label=btn.innerHTML;btn.textContent='Sending...';
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch(QUOTE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal});clearTimeout(to);
+    if(!r.ok)throw new Error('status '+r.status);
+    document.querySelectorAll('.form-sec').forEach(s=>s.classList.remove('on'));
+    document.querySelectorAll('.sidebar-step').forEach(s=>s.classList.add('done'));
+    document.getElementById('success').classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){
+    btn.disabled=false;btn.innerHTML=label;
+    qShowErr('We could not send your request. Please try again, or call 920-289-2253 or email corlancartage@gmail.com so we can quote your shipment.');
+  }
 }
 </script>
 </body>
