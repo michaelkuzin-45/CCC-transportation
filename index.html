@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>CCC Transport | Elite Specialty Shipping</title>
+<link rel="stylesheet" href="logitrack.css">
+<script>document.documentElement.classList.add("lt-js")</script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--black:#050505;--panel:#0f0f0f;--gold:#c8a24a;--gold2:#f1d27a;--silver:#c9c9c9;--white:#f1f1f1;--muted:#8a8a8a;--line:rgba(200,162,74,.3);--glow:0 0 22px rgba(200,162,74,.4)}
@@ -219,6 +221,36 @@ footer a{color:var(--gold2)}.footer-credit span{color:var(--gold2)}
   <div class="feat"><div class="feat-title">Nationwide</div><div class="feat-text">Coast to coast wherever you need it.</div></div>
   <div class="feat"><div class="feat-title">24hr Response</div><div class="feat-text">Quote requests answered within 24 hours.</div></div>
 </div>
+
+<section class="lt" id="logitrack" aria-labelledby="ltTitle">
+  <div class="lt-inner">
+    <div>
+      <div class="lt-eyebrow lt-reveal">New &middot; Official Mobile App</div>
+      <h2 class="lt-title lt-reveal d1" id="ltTitle">CCC <em>LogiTrack</em></h2>
+      <p class="lt-sub lt-reveal d1">Your shipments. Your phone. Complete visibility.</p>
+      <p class="lt-desc lt-reveal d2">Request quotes, book shipments and stay updated on your deliveries with the official CCC LogiTrack mobile app.</p>
+      <div class="lt-reveal d2"><ul class="lt-feats">
+        <li>Request Shipping Quotes</li><li>Book Shipments</li><li>Track Deliveries</li><li>View Shipment History</li><li>Receive Status Updates</li>
+      </ul></div>
+      <div class="lt-reveal d3"><div class="lt-stores" id="ltStoresHome">
+        <a class="lt-store lt-store-ios" href="https://apps.apple.com/us/app/ccc-logitrack/id6760766526" target="_blank" rel="noopener" aria-label="Download CCC LogiTrack on the App Store (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+        <a class="lt-store lt-store-and" href="https://play.google.com/store/apps/details?id=com.corlancartage" target="_blank" rel="noopener" aria-label="Get CCC LogiTrack on Google Play (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+      </div>
+      <a class="lt-more" href="logitrack.html">Learn more about the app &rarr;</a></div>
+    </div>
+    <div class="lt-phones lt-reveal d2">
+      <div class="lt-phone back"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b7/4e/79/b74e7903-26bd-5046-4643-0a16823f213a/ios-1284x2778-02.png/300x650bb-60.jpg" srcset="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b7/4e/79/b74e7903-26bd-5046-4643-0a16823f213a/ios-1284x2778-02.png/300x650bb-60.jpg 1x, https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b7/4e/79/b74e7903-26bd-5046-4643-0a16823f213a/ios-1284x2778-02.png/600x1300bb-60.jpg 2x" width="300" height="650" alt="CCC LogiTrack app screenshot 2, from the App Store listing" loading="lazy" decoding="async" onerror="this.closest('.lt-phone').style.display='none'"></div>
+      <div class="lt-phone "><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a2/2f/ac/a22fac66-7637-fccc-d458-14ac83b65463/ios-1284x2778-01.png/300x650bb-60.jpg" srcset="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a2/2f/ac/a22fac66-7637-fccc-d458-14ac83b65463/ios-1284x2778-01.png/300x650bb-60.jpg 1x, https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a2/2f/ac/a22fac66-7637-fccc-d458-14ac83b65463/ios-1284x2778-01.png/600x1300bb-60.jpg 2x" width="300" height="650" alt="CCC LogiTrack app screenshot 1, from the App Store listing" decoding="async" onerror="this.closest('.lt-phone').style.display='none'"></div>
+      <div class="lt-credit">App screenshots: official CCC LogiTrack App Store listing</div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){try{var d=document.documentElement;var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':(/iPhone|iPad|iPod/i.test(ua)?'ios':'');
+document.querySelectorAll('.lt-stores').forEach(function(s){if(os){s.setAttribute('data-os',os);var p=s.querySelector(os==='ios'?'.lt-store-ios':'.lt-store-and');if(p)p.classList.add('primary')}});
+var els=document.querySelectorAll('.lt-reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}catch(e){document.querySelectorAll('.lt-reveal').forEach(function(x){x.classList.add('in')})}})();
+</script>
 <div class="disclosure">CCC brand is part of Corlan Cartage, CCC Transport and Cross Country Couriers group of companies.</div>
 <footer>
   <div>CCC Transport &middot; <a href="tel:9202892253">920-289-2253</a> &middot; <a href="tel:9202892253">Dispatch: 920-289-2253</a> &middot; <a href="mailto:corlancartage@gmail.com">corlancartage@gmail.com</a></div>
