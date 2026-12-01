@@ -1,0 +1,40 @@
+/* CCC LogiTrack promotion - uses the site's existing black/gold tokens */
+.lt{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 40%,rgba(241,210,122,.10),transparent 38%),linear-gradient(180deg,#050505 0%,#0a0a0a 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:84px 5vw}
+.lt-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.lt-eyebrow{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:5px;text-transform:uppercase;font-size:12px;margin-bottom:14px}
+.lt-title{font-family:Cinzel,serif;color:var(--white);font-size:clamp(38px,5.5vw,68px);line-height:1;letter-spacing:-1px;margin-bottom:14px}
+.lt-title em{font-style:normal;color:var(--gold2)}
+.lt-sub{font-family:Cinzel,serif;color:var(--gold2);font-size:clamp(16px,2vw,21px);letter-spacing:1px;margin-bottom:18px}
+.lt-desc{font-size:15px;color:#bbb;line-height:1.8;max-width:520px;margin-bottom:26px}
+.lt-feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:0 0 32px;max-width:520px;padding:0}
+.lt-feats li{display:flex;align-items:center;gap:10px;color:var(--white);font-size:14px;line-height:1.4;padding:10px 0;border-bottom:1px solid var(--line)}
+.lt-feats li::before{content:"";flex:0 0 7px;height:7px;background:var(--gold2);transform:rotate(45deg)}
+.lt-stores{display:flex;flex-wrap:wrap;gap:14px}
+.lt-stores[data-os="android"] .lt-store-ios{order:2}
+.lt-store{display:inline-flex;align-items:center;gap:14px;min-height:56px;min-width:210px;padding:10px 24px;border:1px solid var(--gold);color:var(--white);background:#0b0b0b;transition:.2s;font-family:Inter,sans-serif}
+.lt-store small{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lt-store strong{display:block;font-size:17px;font-weight:600;letter-spacing:.3px;color:var(--white)}
+.lt-store svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lt-store:hover,.lt-store:focus-visible{border-color:var(--gold2);box-shadow:var(--glow);background:#121212}
+.lt-store.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent}
+.lt-store.primary small,.lt-store.primary strong{color:#050505}.lt-store.primary svg{stroke:#050505}
+.lt a:focus-visible,.lt-more:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.lt-more{display:inline-block;margin-top:22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px}
+.lt-more:hover{border-color:var(--gold2)}
+.lt-phones{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px;padding-bottom:34px}
+.lt-phone{width:min(250px,60vw);aspect-ratio:1284/2778;border-radius:34px;border:2px solid var(--gold);background:#000;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 40px rgba(200,162,74,.18);position:relative;z-index:2}
+.lt-phone img{width:100%;height:100%;display:block;border-radius:26px;object-fit:cover;background:#111}
+.lt-phone.back{position:absolute;z-index:1;width:min(210px,50vw);transform:translateX(-62%) rotate(-7deg) scale(.92);opacity:.85;filter:brightness(.8)}
+.lt-phone.back.right{transform:translateX(62%) rotate(7deg) scale(.92)}
+.lt-credit{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:1px;color:#666}
+.lt-js .lt-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.lt-js .lt-reveal.in{opacity:1;transform:none}
+.lt-js .lt-reveal.d1{transition-delay:.12s}.lt-js .lt-reveal.d2{transition-delay:.24s}.lt-js .lt-reveal.d3{transition-delay:.36s}
+/* dedicated page */
+.lt-page-hero{padding:130px 5vw 70px}
+.lt-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:0 0 48px}
+.lt-gallery{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+.lt-gallery .lt-phone{width:min(230px,70vw)}
+@media(max-width:900px){.lt-inner{grid-template-columns:1fr;gap:40px}.lt-phones{min-height:440px}.lt-benefits{grid-template-columns:1fr}}
+@media(max-width:560px){.lt{padding:60px 5vw}.lt-feats{grid-template-columns:1fr}.lt-store{width:100%;min-height:60px}.lt-phone.back{display:none}.lt-phones{min-height:0}.lt-page-hero{padding-top:110px}}
+@media(prefers-reduced-motion:reduce){.lt-js .lt-reveal{opacity:1;transform:none;transition:none}}
