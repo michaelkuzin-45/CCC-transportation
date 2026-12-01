@@ -38,3 +38,10 @@
 @media(max-width:900px){.lt-inner{grid-template-columns:1fr;gap:40px}.lt-phones{min-height:440px}.lt-benefits{grid-template-columns:1fr}}
 @media(max-width:560px){.lt{padding:60px 5vw}.lt-feats{grid-template-columns:1fr}.lt-store{width:100%;min-height:60px}.lt-phone.back{display:none}.lt-phones{min-height:0}.lt-page-hero{padding-top:110px}}
 @media(prefers-reduced-motion:reduce){.lt-js .lt-reveal{opacity:1;transform:none;transition:none}}
+/* official store badges (original artwork, shown unaltered) */
+.lt-badge{display:inline-block;line-height:0;border-radius:6px;transition:transform .2s,filter .2s}
+.lt-badge img{display:block;height:64px;width:auto;max-width:100%}
+.lt-badge:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.lt-badge:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.lt-stores{align-items:center;gap:18px}
+@media(max-width:560px){.lt-badge img{height:60px}.lt-stores{gap:14px}}
