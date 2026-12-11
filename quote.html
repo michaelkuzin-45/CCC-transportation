@@ -1,104 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CCC Transport | Request a Quote</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--black:#050505;--panel:#0f0f0f;--gold:#c8a24a;--gold2:#f1d27a;--silver:#c9c9c9;--white:#f1f1f1;--muted:#8a8a8a;--line:rgba(200,162,74,.3);--glow:0 0 22px rgba(200,162,74,.4)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:var(--black);color:var(--silver);overflow-x:hidden}a{text-decoration:none;color:inherit}
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;background:rgba(5,5,5,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.logo-main{font-family:Cinzel,serif;font-size:36px;color:var(--gold2);letter-spacing:4px;line-height:1}
-.logo-sub{font-size:9px;letter-spacing:8px;color:var(--silver);text-transform:uppercase;margin-top:2px}
-.nav-links{display:flex;gap:28px;align-items:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
-.nav-links a{color:var(--white);opacity:.8;transition:.2s}.nav-links a:hover{color:var(--gold2);opacity:1}
-.nav-phone{border:1px solid var(--line);padding:10px 16px;color:var(--gold2)}
-.nav-quote{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#050505!important;padding:11px 20px;font-weight:700;opacity:1!important}
-.hero{min-height:40vh;position:relative;display:flex;align-items:flex-end;padding:130px 5vw 60px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background-image:url('YOUR_BASE64_IMAGE_HERE');background-size:cover;background-position:center 40%}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.85) 50%,rgba(5,5,5,.6) 100%),linear-gradient(0deg,rgba(5,5,5,1) 0%,transparent 50%)}
-.hero-content{position:relative;z-index:5;max-width:600px}
-.hero-eyebrow{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:5px;text-transform:uppercase;font-size:12px;margin-bottom:14px}
-.hero-title{font-family:Cinzel,serif;font-size:clamp(44px,6vw,80px);line-height:.92;color:var(--white);letter-spacing:-2px;margin-bottom:16px}
-.hero-desc{font-size:15px;color:#bbb;max-width:480px;line-height:1.8}
-.main{max-width:1100px;margin:0 auto;padding:64px 5vw 80px;display:grid;grid-template-columns:260px 1fr;gap:48px}
-.sidebar{position:sticky;top:90px;align-self:start}
-.sidebar-step{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);opacity:.35;transition:.2s}
-.sidebar-step.active{opacity:1}.sidebar-step.done{opacity:.65}
-.step-num{width:28px;height:28px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0;font-family:Cinzel,serif}
-.sidebar-step.active .step-num{background:var(--gold2);border-color:var(--gold2);color:#050505}
-.sidebar-step.done .step-num{background:#111;border-color:var(--gold);color:var(--gold)}
-.step-info-label{font-size:11px;font-weight:600;color:var(--white);letter-spacing:2px;text-transform:uppercase}
-.step-info-desc{font-size:11px;color:var(--muted);margin-top:3px}
-.step-div{width:1px;height:14px;background:var(--line);margin-left:13px}
-.panel{background:linear-gradient(160deg,#0d0d0d,#0a0a0a);border:1px solid var(--line)}
-.panel-head{padding:28px 32px;border-bottom:1px solid var(--line)}
-.panel-title{font-family:Cinzel,serif;color:var(--gold2);font-size:26px;margin-bottom:6px}
-.panel-sub{color:var(--muted);font-size:13px;line-height:1.6}
-.panel-body{padding:32px}.panel-foot{padding:18px 32px;border-top:1px solid var(--line);display:flex;gap:12px;background:rgba(0,0,0,.3)}
-.form-sec{display:none}.form-sec.on{display:block}
-.sect-label{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:4px;text-transform:uppercase;font-size:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-top:28px}
-.sect-label:first-child{margin-top:0}
-.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
-.cat{background:var(--panel);padding:20px;cursor:pointer;border:2px solid transparent;transition:.2s}
-.cat:hover{background:#111}.cat.sel{background:var(--black);border-color:var(--gold2)}
-.cat-name{font-family:Cinzel,serif;color:var(--white);font-size:14px;margin-bottom:5px}
-.cat.sel .cat-name{color:var(--gold2)}
-.cat-desc{font-size:11px;color:var(--muted);line-height:1.5}
-.field-row{display:grid;gap:14px;margin-bottom:14px}
-.field-row.c1{grid-template-columns:1fr}.field-row.c2{grid-template-columns:1fr 1fr}.field-row.c3{grid-template-columns:1fr 1fr 1fr}
-.field label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:500}
-input,select,textarea{width:100%;background:#151515;border:1px solid #2a2a2a;color:#eee;padding:12px 14px;font-family:Inter,sans-serif;font-size:13px;outline:none;transition:.15s}
-input:focus,select:focus,textarea:focus{border-color:var(--gold2)}
-select option{background:#151515}textarea{min-height:88px;resize:vertical}input::placeholder{color:#555}
-.dyn{display:none}.dyn.on{display:block}
-.timeline-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
-.topt{background:#111;border:2px solid transparent;padding:16px;cursor:pointer;transition:.15s}
-.topt:hover{background:var(--black)}.topt.sel{background:var(--black);border-color:var(--gold2)}
-.topt-name{font-family:Cinzel,serif;font-size:13px;color:var(--white);margin-bottom:4px}.topt.sel .topt-name{color:var(--gold2)}
-.topt-desc{font-size:11px;color:var(--muted)}
-.divider{border:none;border-top:1px solid var(--line);margin:24px 0}
-.check-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line);margin-top:8px}
-.check-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--gold2);margin-top:3px;flex-shrink:0}
-.check-row label{font-size:12px;color:var(--muted);line-height:1.6;cursor:pointer}
-.btn-back{background:transparent;border:1px solid #2a2a2a;color:var(--muted);padding:12px 22px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.15s}
-.btn-back:hover{border-color:var(--white);color:var(--white)}
-.btn-next{flex:1;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#050505;padding:12px 22px;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
-.success{display:none;text-align:center;padding:80px 40px}.success.on{display:block}
-.success-ring{width:64px;height:64px;border:2px solid var(--gold2);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:28px;color:var(--gold2);font-family:Cinzel,serif}
-.success-title{font-family:Cinzel,serif;font-size:34px;color:var(--white);margin-bottom:14px}
-.success-text{font-size:14px;color:var(--muted);line-height:1.8;max-width:380px;margin:0 auto}
-footer{padding:28px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#555;font-size:12px;background:var(--black);letter-spacing:1px}
-footer a{color:var(--gold2)}.footer-credit span{color:var(--gold2)}
-@media(max-width:900px){.nav-links{display:none}.main{grid-template-columns:1fr;padding:40px 20px 60px}.sidebar{position:static;display:flex;overflow-x:auto}.sidebar-step{flex-direction:column;align-items:center;text-align:center;padding:12px 16px;flex-shrink:0;border-bottom:none;border-right:1px solid var(--line)}.step-div{display:none}.cat-grid{grid-template-columns:1fr 1fr}.field-row.c3{grid-template-columns:1fr 1fr}.timeline-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.cat-grid{grid-template-columns:1fr}.field-row.c2,.field-row.c3{grid-template-columns:1fr}footer{flex-direction:column;gap:8px;text-align:center}}
-</style>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="upgrade.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<nav class="nav">
-  <a href="index.html"><div class="logo-main">CCC</div><div class="logo-sub">Transport</div></a>
-  <div class="nav-links">
-    <a href="about.html">About</a>
-    <a href="services.html">Services</a>
-    <a href="faq.html">FAQ</a>
-    <a href="contact.html">Contact</a>
+<body class="forms">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav">
+  <a class="brand" href="index.html"><span class="logo-main">CCC</span><span class="logo-sub">Transport</span></a>
+  <nav class="nav-links" aria-label="Main"><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="logitrack.html">LogiTrack app</a></nav>
+  <div class="nav-actions">
     <a class="nav-phone" href="tel:9202892253">920-289-2253</a>
     <a class="nav-cta" href="quote.html">Get a Quote</a>
-</div>
-</nav>
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">CCC Transport &middot; Shipping Made Easy</div>
-    <div class="hero-title">Request a Quote</div>
-    <div class="hero-desc">Tell us about your shipment and a CCC representative will follow up within 24 hours with pricing and availability.</div>
+    <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu"><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="logitrack.html">LogiTrack app</a><a href="driver-application.html">Driver application</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<section class="form-mast">
+  <div class="mast-photo" style="--photo:url(assets/img/fleet-pair-front.webp);--photo-s:url(assets/img/fleet-pair-front-s.webp)"></div>
+  <div class="wrap">
+    <p class="eyebrow">CCC Transport &middot; Shipping Made Easy</p>
+    <h1>Request a Quote</h1>
+    <p>Tell us about your shipment and a CCC representative will follow up within 24 hours with pricing and availability.</p>
+    <p class="help">Prefer to talk? <a href="tel:9202892253">Call 920-289-2253</a></p>
   </div>
 </section>
-<div class="main">
+<div class="main" data-quote>
   <div class="sidebar">
     <div class="sidebar-step active" id="nav1"><div class="step-num">01</div><div class="step-info"><div class="step-info-label">Shipment Type</div><div class="step-info-desc">Select category</div></div></div>
     <div class="step-div"></div>
@@ -114,6 +52,8 @@ footer a{color:var(--gold2)}.footer-credit span{color:var(--gold2)}
         <div class="cat-grid">
           <div class="cat" onclick="pickCat('furniture',this)"><div class="cat-name">Furniture &amp; Packages</div><div class="cat-desc">Antique furniture, large items, general packages</div></div>
           <div class="cat" onclick="pickCat('art',this)"><div class="cat-name">Art &amp; Collectibles</div><div class="cat-desc">Paintings, sculptures, statues, rare collectibles</div></div>
+          <div class="cat" onclick="pickCat('motorcycle',this)"><div class="cat-name">Motorcycles</div><div class="cat-desc">For motorcycle transport including year, make, model, operational status</div></div>
+          <div class="cat" onclick="pickCat('vehicle',this)"><div class="cat-name">Vehicles &amp; Trailers</div><div class="cat-desc">For tow-away or drive-away vehicle and trailer requests</div></div>
           <div class="cat" onclick="pickCat('special',this)"><div class="cat-name">Special Cargo</div><div class="cat-desc">Coin machines, vintage electronics, lamps, porcelains</div></div>
           <div class="cat" onclick="pickCat('other',this)"><div class="cat-name">Other Shipment</div><div class="cat-desc">Something unique — describe it and we will handle it</div></div>
         </div>
@@ -139,6 +79,16 @@ footer a{color:var(--gold2)}.footer-credit span{color:var(--gold2)}
           <div class="field-row c3"><div class="field"><label>Length (in)</label><input type="number" placeholder="0"/></div><div class="field"><label>Width (in)</label><input type="number" placeholder="0"/></div><div class="field"><label>Height (in)</label><input type="number" placeholder="0"/></div></div>
           <div class="field-row c2"><div class="field"><label>Declared Value ($)</label><input type="number" placeholder="0"/></div><div class="field"><label>Number of Pieces</label><input type="number" placeholder="1" value="1"/></div></div>
           <div class="field-row c2"><div class="field"><label>Additional Insurance</label><select><option>No</option><option>Yes</option></select></div><div class="field"><label>Who Pays for Shipping</label><select><option>Sender</option><option>Receiver</option><option>Third Party</option></select></div></div>
+        </div>
+        <div class="dyn" id="d-motorcycle">
+          <div class="sect-label">Item Information</div>
+          <div class="field-row c1"><div class="field"><label>Description</label><textarea placeholder="Year, make, model, operational status..."></textarea></div></div>
+          <div class="field-row c2"><div class="field"><label>Declared Value ($)</label><input type="number" placeholder="0"/></div><div class="field"><label>Who Pays for Shipping</label><select><option>Sender</option><option>Receiver</option><option>Third Party</option></select></div></div>
+        </div>
+        <div class="dyn" id="d-vehicle">
+          <div class="sect-label">Item Information</div>
+          <div class="field-row c1"><div class="field"><label>Description</label><textarea placeholder="Year, make, model, tow-away or drive-away, special transport requirements..."></textarea></div></div>
+          <div class="field-row c2"><div class="field"><label>Declared Value ($)</label><input type="number" placeholder="0"/></div><div class="field"><label>Who Pays for Shipping</label><select><option>Sender</option><option>Receiver</option><option>Third Party</option></select></div></div>
         </div>
         <div class="dyn" id="d-special">
           <div class="sect-label">Item Type</div>
@@ -195,10 +145,14 @@ footer a{color:var(--gold2)}.footer-credit span{color:var(--gold2)}
     </div>
   </div>
 </div>
-<footer>
-  <div>CCC Transport &middot; <a href="tel:9202892253">920-289-2253</a> &middot; <a href="tel:9202892253">Dispatch: 920-289-2253</a> &middot; <a href="mailto:corlancartage@gmail.com">corlancartage@gmail.com</a></div>
+</main>
+<footer class="foot">
+  <div class="foot-contact">Main Line: <a href="tel:9204505027">920-450-5027</a> (Text/WhatsApp) &middot; Dispatch: <a href="tel:9202892253">920-289-2253</a> &middot; Phone: <a href="tel:9202894222">920-289-4222</a> &middot; <a href="mailto:corlancartage@gmail.com">corlancartage@gmail.com</a></div>
+  <div class="foot-apps">CCC LogiTrack app: <a data-app-store="apple" data-location="logitrack_footer" href="https://apps.apple.com/us/app/ccc-logitrack/id6760766526" target="_blank" rel="noopener">App Store</a> &middot; <a data-app-store="google" data-location="logitrack_footer" href="https://play.google.com/store/apps/details?id=com.corlancartage&amp;referrer=utm_source%3Dccc_website%26utm_medium%3Dwebsite%26utm_campaign%3Dlogitrack_footer" target="_blank" rel="noopener">Google Play</a></div>
   <div class="footer-credit">Designed &amp; built by <span>Aimplify</span></div>
 </footer>
+<script src="upgrade.js" defer></script>
+<script src="fx.js" defer></script>
 <script>
 let cat=null;
 function pickCat(id,el){cat=id;document.querySelectorAll('.cat').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
@@ -246,5 +200,6 @@ async function submit(){
   }
 }
 </script>
+<script src="forms.js" defer></script>
 </body>
 </html>

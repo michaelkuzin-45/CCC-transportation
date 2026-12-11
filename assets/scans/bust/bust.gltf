@@ -1,0 +1,254 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 41892,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 7937,
+      "max": [
+        17294,
+        32767,
+        19070
+      ],
+      "min": [
+        -17294,
+        -32767,
+        -19070
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 7937,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 7937,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 83784,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 15763,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 41892
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 83784,
+      "byteLength": 63496,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 15764,
+          "byteLength": 35741,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 7937
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 147280,
+      "byteLength": 63496,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 51508,
+          "byteLength": 46589,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 7937
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 210776,
+      "byteLength": 31748,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 98100,
+          "byteLength": 23007,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 7937
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "marble_bust_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "bust-0.webp"
+    },
+    {
+      "name": "marble_bust_01_diff",
+      "mimeType": "image/webp",
+      "uri": "bust-1.webp"
+    },
+    {
+      "name": "marble_bust_01_arm",
+      "mimeType": "image/webp",
+      "uri": "bust-2.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "bust.bin",
+      "byteLength": 121108
+    },
+    {
+      "byteLength": 242524,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "marble_bust_01",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "marble_bust_01",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "marble_bust_01",
+      "translation": [
+        0.012994617223739624,
+        0.2575479056686163,
+        0.0052604079246521
+      ],
+      "scale": [
+        0.2574715930968523,
+        0.2574715930968523,
+        0.2574715930968523
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}

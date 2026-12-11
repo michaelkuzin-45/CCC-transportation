@@ -1,0 +1,253 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 32157,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 6006,
+      "max": [
+        10757,
+        32767,
+        10757
+      ],
+      "min": [
+        -10757,
+        -32767,
+        -10757
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 6006,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 6006,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 64314,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 12364,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 32157
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 64316,
+      "byteLength": 48048,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 12364,
+          "byteLength": 26326,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 6006
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 112364,
+      "byteLength": 48048,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 38692,
+          "byteLength": 33569,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 6006
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 160412,
+      "byteLength": 24024,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 72264,
+          "byteLength": 17496,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 6006
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "brass_vase_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "brass-0.webp"
+    },
+    {
+      "name": "brass_vase_01_diff",
+      "mimeType": "image/webp",
+      "uri": "brass-1.webp"
+    },
+    {
+      "name": "brass_vase_01_metal-brass_vase_01_rough",
+      "mimeType": "image/webp",
+      "uri": "brass-2.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "brass.bin",
+      "byteLength": 89760
+    },
+    {
+      "byteLength": 184436,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "brass_vase_001",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Circle.001",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "brass_vase_01",
+      "translation": [
+        -5.587935447692871e-8,
+        0.34768874873407185,
+        0
+      ],
+      "scale": [
+        0.34623597632162273,
+        0.34623597632162273,
+        0.34623597632162273
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}

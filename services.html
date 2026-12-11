@@ -1,187 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CCC Transport | Services</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--black:#050505;--panel:#0f0f0f;--gold:#c8a24a;--gold2:#f1d27a;--silver:#c9c9c9;--white:#f1f1f1;--muted:#8a8a8a;--line:rgba(200,162,74,.3);--glow:0 0 22px rgba(200,162,74,.4)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:var(--black);color:var(--silver);overflow-x:hidden}a{text-decoration:none;color:inherit}
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(5,5,5,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.logo-main{font-family:Cinzel,serif;font-size:32px;color:var(--gold2);letter-spacing:4px;line-height:1}
-.logo-sub{font-size:8px;letter-spacing:7px;color:var(--silver);text-transform:uppercase;margin-top:2px}
-.nav-links{display:flex;gap:24px;align-items:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
-.nav-links a{color:var(--white);opacity:.7;transition:.2s}.nav-links a:hover{color:var(--gold2);opacity:1}
-.nav-phone{border:1px solid var(--line);padding:9px 14px;color:var(--gold2)}
-.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#050505!important;padding:10px 18px;font-weight:700;opacity:1!important}
-.page-hero{min-height:50vh;position:relative;display:flex;align-items:flex-end;padding:130px 5vw 60px;overflow:hidden}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.85) 50%,rgba(5,5,5,.5) 100%),linear-gradient(0deg,rgba(5,5,5,1) 0%,transparent 45%)}
-.hero-content{position:relative;z-index:5;max-width:700px}
-.hero-eyebrow{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:5px;text-transform:uppercase;font-size:12px;margin-bottom:14px}
-.hero-title{font-family:Cinzel,serif;font-size:clamp(44px,7vw,90px);line-height:.92;color:var(--white);letter-spacing:-2px;margin-bottom:20px}
-.hero-desc{font-size:15px;color:#bbb;max-width:520px;line-height:1.8;margin-bottom:28px}
-.btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#030303;padding:16px 32px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;transition:.2s;border:none;cursor:pointer;font-family:Inter,sans-serif}
-.btn:hover{box-shadow:var(--glow);gap:18px}
-.btn-outline{background:transparent;border:1px solid var(--line);color:var(--gold2);padding:16px 28px;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:12px;transition:.2s;font-family:Inter,sans-serif}
-.btn-outline:hover{border-color:var(--gold2)}
-.back-link{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-weight:600;margin-bottom:16px}
-.content{padding:60px 5vw 80px;max-width:1200px;margin:0 auto}
-.sect-label{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:4px;text-transform:uppercase;font-size:11px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:48px}
-.gallery img{width:100%;height:240px;object-fit:cover;filter:grayscale(15%);transition:.3s}
-.gallery img:hover{filter:grayscale(0%);transform:scale(1.02)}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-bottom:48px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);margin-bottom:48px}
-.g-item{background:var(--panel);padding:28px 24px}
-.g-item-title{font-family:Cinzel,serif;color:var(--white);font-size:15px;margin-bottom:6px}
-.g-item-text{font-size:13px;color:var(--muted);line-height:1.6}
-.cta-block{background:linear-gradient(160deg,#0c0c0c,#101010);border:1px solid var(--line);padding:48px;text-align:center;margin-top:48px}
-.cta-block-title{font-family:Cinzel,serif;color:var(--white);font-size:28px;margin-bottom:12px}
-.cta-block-sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:480px;margin:0 auto 28px}
-.cta-phone{display:block;margin-top:16px;font-size:13px;color:var(--muted)}.cta-phone a{color:var(--gold2)}
-.text-block{max-width:800px;margin:0 auto}
-.text-block h2{font-family:Cinzel,serif;color:var(--gold2);font-size:24px;margin:32px 0 12px}
-.text-block h3{font-family:Cinzel,serif;color:var(--white);font-size:18px;margin:24px 0 8px}
-.text-block p{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:12px}
-.text-block ul{margin:8px 0 16px 20px;color:var(--muted);font-size:14px;line-height:1.9}
-.disclosure{font-size:12px;color:#444;padding:20px 5vw;border-top:1px solid var(--line);letter-spacing:1px;text-align:center}
-footer{padding:28px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#555;font-size:12px;background:var(--black);letter-spacing:1px}
-footer a{color:var(--gold2)}.footer-credit span{color:var(--gold2)}
-.ticker{background:linear-gradient(90deg,var(--gold),#fff0a3,var(--gold),#95813e);padding:12px 0;overflow:hidden}
-.ticker-track{display:flex;white-space:nowrap;animation:tick 24s linear infinite}
-.ticker-item{font-family:Cinzel,serif;font-weight:700;letter-spacing:3px;color:#050505;display:inline-flex;align-items:center;padding:0 28px;font-size:14px}
-.dot{width:4px;height:4px;background:#050505;border-radius:50%;margin-left:28px}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:1200px;margin:0 auto 60px}
-.svc-card{position:relative;overflow:hidden;height:260px;display:block}
-.svc-card img{width:100%;height:100%;object-fit:cover;transition:.4s;filter:grayscale(30%) brightness(.7)}
-.svc-card:hover img{filter:grayscale(0%) brightness(.9);transform:scale(1.04)}
-.svc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.95) 0%,rgba(5,5,5,.3) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
-.svc-num{font-family:Cinzel,serif;font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:6px}
-.svc-name{font-family:Cinzel,serif;color:var(--white);font-size:18px;margin-bottom:4px}
-.svc-link{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);font-weight:600}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:60px}
-.about-img{width:100%;height:380px;object-fit:cover;filter:grayscale(15%)}
-.about-title{font-family:Cinzel,serif;color:var(--white);font-size:clamp(28px,3.5vw,44px);line-height:1.15;margin-bottom:20px}
-.about-title em{font-style:italic;color:var(--gold2)}
-.about-text{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:12px}
-.features{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#080808}
-.feat{padding:32px 20px;text-align:center;border-right:1px solid rgba(200,162,74,.15)}
-.feat:last-child{border-right:0}
-.feat-title{font-family:Cinzel,serif;color:var(--gold2);font-size:14px;margin-bottom:8px;letter-spacing:2px}
-.feat-text{color:#999;font-size:12px;line-height:1.6}
-.faq-item{border-bottom:1px solid var(--line);padding:24px 0;cursor:pointer}
-.faq-q{font-family:Cinzel,serif;color:var(--white);font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.faq-q span{color:var(--gold2);font-size:20px;transition:.2s}
-.faq-item.open .faq-q span{transform:rotate(45deg)}
-.faq-a{display:none;padding:12px 0 0;font-size:14px;color:var(--muted);line-height:1.8}
-.faq-item.open .faq-a{display:block}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.contact-info{display:flex;flex-direction:column;gap:20px}
-.ci-item{padding:20px 0;border-bottom:1px solid var(--line)}
-.ci-label{font-family:Cinzel,serif;color:var(--gold2);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
-.ci-value{font-size:15px;color:var(--white)}
-.ci-value a{color:var(--gold2)}
-@media(max-width:900px){.nav-links{display:none}.svc-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:32px}.features{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.svc-grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.grid-3,.grid-2{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}footer{flex-direction:column;gap:8px;text-align:center}}
-</style>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="upgrade.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="tier.js"></script>
+<link rel="stylesheet" href="three.css">
 </head>
-<body>
-
-<nav class="nav">
-  <a href="index.html"><div class="logo-main">CCC</div><div class="logo-sub">Transport</div></a>
-  <div class="nav-links">
-    <a href="about.html">About</a>
-    <a href="services.html">Services</a>
-    <a href="faq.html">FAQ</a>
-    <a href="contact.html">Contact</a>
+<body class="">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav">
+  <a class="brand" href="index.html"><span class="logo-main">CCC</span><span class="logo-sub">Transport</span></a>
+  <nav class="nav-links" aria-label="Main"><a href="about.html">About</a><a href="services.html" aria-current="page">Services</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="logitrack.html">LogiTrack app</a></nav>
+  <div class="nav-actions">
     <a class="nav-phone" href="tel:9202892253">920-289-2253</a>
     <a class="nav-cta" href="quote.html">Get a Quote</a>
-</div>
-</nav>
-
-<section class="page-hero" style="min-height:70vh">
-  <div style="position:absolute;inset:0;background-image:url('YOUR_BASE64_IMAGE_HERE');background-size:cover;background-position:center;filter:grayscale(12%) brightness(.58);"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <a class="back-link" href="index.html">← Back Home</a>
-    <div class="hero-eyebrow">CCC Services</div>
-    <h1 class="hero-title">What Are You Shipping?</h1>
-    <p class="hero-desc">Choose the category that best matches your shipment, then start a quote request with the details CCC needs to review route, handling, timing, value, and billing.</p>
-    <a class="btn" href="quote.html">Request a Quote →</a>
+    <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu"><a href="about.html">About</a><a href="services.html" aria-current="page">Services</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="logitrack.html">LogiTrack app</a><a href="driver-application.html">Driver application</a></nav></details>
   </div>
-
-<div class="cta-block">
-  <div class="cta-block-title">Contractor Driver Application</div>
-  <div class="cta-block-sub">Own a Sprinter or cargo vehicle and want to apply with CCC? Fill out the driver application and it will be sent to CCC for review.</div>
-  <a class="btn" href="driver-application.html">Apply as Driver →</a>
-</div>
-
-</section>
-
-<section class="content">
-  <div class="sect-label">Transport Categories</div>
-
-  <div class="grid-3">
-    <div class="g-item">
-      <div class="g-item-title">Furniture & General Packages</div>
-      <div class="g-item-text">For furniture, antiques, household pieces, estate items, and general packages. CCC reviews description, measurements, weight, photos, number of pieces, glass or marble/stone details, pickup type, delivery ZIP, and requested timeline.</div>
-    </div>
-
-    <div class="g-item">
-      <div class="g-item-title">Art & Collectibles</div>
-      <div class="g-item-text">For paintings, framed art, sculptures, statues, fragile collectibles, rare pieces, and high-value items that need careful handling and clear proof-of-condition communication.</div>
-    </div>
-
-    <div class="g-item">
-      <div class="g-item-title">Motorcycles</div>
-      <div class="g-item-text">For motorcycle transport including year, make, model, operational status, pickup and delivery details, photos, sender/receiver information, billing details, and timeline.</div>
-    </div>
-
-    <div class="g-item">
-      <div class="g-item-title">Vehicles & Trailers</div>
-      <div class="g-item-text">For tow-away or drive-away vehicle and trailer requests. CCC reviews vehicle information, route, who pays, billing info, timeline, and any special transport requirements.</div>
-    </div>
-
-    <div class="g-item">
-      <div class="g-item-title">Vintage & High Value</div>
-      <div class="g-item-text">For vintage electronics, coin-operated machines, lamps, porcelains, speakers, antiques, and unusual high-value items requiring extra review before booking.</div>
-    </div>
-
-    <div class="g-item">
-      <div class="g-item-title">Custom Shipment Review</div>
-      <div class="g-item-text">For anything that does not fit a standard category. CCC reviews the item, route, handling needs, value, timing, and communication expectations before confirming service.</div>
-    </div>
-  </div>
-
-  <div class="sect-label">How Requests Are Reviewed</div>
-  <div class="grid-2">
-    <div class="g-item">
-      <div class="g-item-title">Quote Information Needed</div>
-      <div class="g-item-text">Item description, dimensions, photos, pickup and delivery locations, ready-to-ship date, desired delivery timeframe, who pays, declared value, and special handling needs.</div>
-    </div>
-    <div class="g-item">
-      <div class="g-item-title">Handling & Communication</div>
-      <div class="g-item-text">CCC prioritizes careful securement, reviewable written communication, proof-of-condition photos when applicable, and clear expectations before pickup and delivery.</div>
-    </div>
-  </div>
-
-  <div class="cta-block">
-    <div class="cta-block-title">Ready to Send the Details?</div>
-    <div class="cta-block-sub">The quote request form is the fastest way to send CCC the information needed to review your shipment.</div>
-    <a class="btn" href="quote.html">Start Quote Request →</a>
-    <a class="btn-outline" href="contact.html">Contact CCC</a>
+</header>
+<main id="main">
+<section class="mast mast-tall">
+  <div class="mast-photo" style="--photo:url(assets/img/fleet-pair-drive.webp);--photo-s:url(assets/img/fleet-pair-drive-s.webp);background-position:50% 55%"></div>
+  <div class="mast-in">
+    <a class="back-link" href="index.html">&larr; Back Home</a>
+    <p class="eyebrow">CCC Services</p>
+    <h1>What Are You Shipping?</h1>
+    <p class="mast-desc">Choose the category that best matches your shipment, then start a quote request with the details CCC needs to review route, handling, timing, value, and billing.</p>
+    <div class="actions"><a class="btn" href="quote.html">Request a Quote &rarr;</a><a class="btn btn-line" href="#categories">See the categories</a></div>
   </div>
 </section>
-
+<section class="band" id="categories">
+  <div class="wrap">
+    <div class="band-head" data-reveal><p class="eyebrow">Transport Categories</p><h2>Six ways we can help</h2></div>
+    <div class="cargo" data-cargo>
+  <ul class="cargo-list">
+    <li class="cargo-item is-on" data-id="furniture">
+      <button type="button" class="cargo-name" aria-expanded="true" aria-controls="c-furniture"><span>Furniture & General Packages</span></button>
+      <div class="cargo-body" id="c-furniture">
+        <figure class="cargo-inline"><img src="assets/img/carved-desk.webp" srcset="assets/img/carved-desk-s.webp 637w, assets/img/carved-desk.webp 637w" sizes="100vw" width="637" height="850" alt="An antique carved desk" loading="lazy" decoding="async"></figure>
+        <p>For furniture, antiques, household pieces, estate items, and general packages. CCC reviews description, measurements, weight, photos, number of pieces, glass or marble/stone details, pickup type, delivery ZIP, and requested timeline.</p>
+        <a class="btn btn-small" href="quote.html?type=furniture">Quote this shipment &rarr;</a>
+      </div>
+    </li><li class="cargo-item" data-id="art">
+      <button type="button" class="cargo-name" aria-expanded="false" aria-controls="c-art"><span>Art & Collectibles</span></button>
+      <div class="cargo-body" id="c-art">
+        <figure class="cargo-inline"><img src="assets/img/heads.webp" srcset="assets/img/heads-s.webp 637w, assets/img/heads.webp 637w" sizes="100vw" width="637" height="850" alt="Painted head sculptures" loading="lazy" decoding="async"></figure>
+        <p>For paintings, framed art, sculptures, statues, fragile collectibles, rare pieces, and high-value items that need careful handling and clear proof-of-condition communication.</p>
+        <a class="btn btn-small" href="quote.html?type=art">Quote this shipment &rarr;</a>
+      </div>
+    </li><li class="cargo-item" data-id="motorcycle" data-photo>
+      <button type="button" class="cargo-name" aria-expanded="false" aria-controls="c-motorcycle"><span>Motorcycles</span></button>
+      <div class="cargo-body" id="c-motorcycle">
+        <figure class="cargo-inline"><img src="assets/img/moto-inside.webp" srcset="assets/img/moto-inside-s.webp 700w, assets/img/moto-inside.webp 1100w" sizes="100vw" width="1100" height="825" alt="Vintage motorcycles secured inside a van" loading="lazy" decoding="async"></figure>
+        <p>For motorcycle transport including year, make, model, operational status, pickup and delivery details, photos, sender/receiver information, billing details, and timeline.</p>
+        <a class="btn btn-small" href="quote.html?type=motorcycle">Quote this shipment &rarr;</a>
+      </div>
+    </li><li class="cargo-item" data-id="vehicle" data-photo>
+      <button type="button" class="cargo-name" aria-expanded="false" aria-controls="c-vehicle"><span>Vehicles & Trailers</span></button>
+      <div class="cargo-body" id="c-vehicle">
+        <figure class="cargo-inline"><img src="assets/img/vans-trailer-night.webp" srcset="assets/img/vans-trailer-night-s.webp 700w, assets/img/vans-trailer-night.webp 1024w" sizes="100vw" width="1024" height="768" alt="Two vans with a trailer, parked at night" loading="lazy" decoding="async"></figure>
+        <p>For tow-away or drive-away vehicle and trailer requests. CCC reviews vehicle information, route, who pays, billing info, timeline, and any special transport requirements.</p>
+        <a class="btn btn-small" href="quote.html?type=vehicle">Quote this shipment &rarr;</a>
+      </div>
+    </li><li class="cargo-item" data-id="vintage">
+      <button type="button" class="cargo-name" aria-expanded="false" aria-controls="c-vintage"><span>Vintage & High Value Items</span></button>
+      <div class="cargo-body" id="c-vintage">
+        <figure class="cargo-inline"><img src="assets/img/cola-cooler.webp" srcset="assets/img/cola-cooler-s.webp 638w, assets/img/cola-cooler.webp 638w" sizes="100vw" width="638" height="850" alt="A vintage red Coca-Cola cooler" loading="lazy" decoding="async"></figure>
+        <p>For vintage electronics, coin-operated machines, lamps, porcelains, speakers, antiques, and unusual high-value items requiring extra review before booking.</p>
+        <a class="btn btn-small" href="quote.html?type=special">Quote this shipment &rarr;</a>
+      </div>
+    </li><li class="cargo-item" data-id="custom">
+      <button type="button" class="cargo-name" aria-expanded="false" aria-controls="c-custom"><span>Custom Shipment Review</span></button>
+      <div class="cargo-body" id="c-custom">
+        <figure class="cargo-inline"><img src="assets/img/wrapped-blue.webp" srcset="assets/img/wrapped-blue-s.webp 637w, assets/img/wrapped-blue.webp 637w" sizes="100vw" width="637" height="850" alt="An item wrapped in blue padding and film" loading="lazy" decoding="async"></figure>
+        <p>For anything that does not fit a standard category. CCC reviews the item, route, handling needs, value, timing, and communication expectations before confirming service.</p>
+        <a class="btn btn-small" href="quote.html?type=other">Quote this shipment &rarr;</a>
+      </div>
+    </li>
+  </ul>
+  <div class="cargo-stage" aria-hidden="true">
+    <figure class="cargo-photo is-on" data-id="furniture"><img src="assets/img/carved-desk.webp" srcset="assets/img/carved-desk-s.webp 637w, assets/img/carved-desk.webp 637w" sizes="55vw" width="637" height="850" alt="" loading="lazy" decoding="async"></figure><figure class="cargo-photo" data-id="art"><img src="assets/img/heads.webp" srcset="assets/img/heads-s.webp 637w, assets/img/heads.webp 637w" sizes="55vw" width="637" height="850" alt="" loading="lazy" decoding="async"></figure><figure class="cargo-photo" data-id="motorcycle"><img src="assets/img/moto-inside.webp" srcset="assets/img/moto-inside-s.webp 700w, assets/img/moto-inside.webp 1100w" sizes="55vw" width="1100" height="825" alt="" loading="lazy" decoding="async"></figure><figure class="cargo-photo" data-id="vehicle"><img src="assets/img/vans-trailer-night.webp" srcset="assets/img/vans-trailer-night-s.webp 700w, assets/img/vans-trailer-night.webp 1024w" sizes="55vw" width="1024" height="768" alt="" loading="lazy" decoding="async"></figure><figure class="cargo-photo" data-id="vintage"><img src="assets/img/cola-cooler.webp" srcset="assets/img/cola-cooler-s.webp 638w, assets/img/cola-cooler.webp 638w" sizes="55vw" width="638" height="850" alt="" loading="lazy" decoding="async"></figure><figure class="cargo-photo" data-id="custom"><img src="assets/img/wrapped-blue.webp" srcset="assets/img/wrapped-blue-s.webp 637w, assets/img/wrapped-blue.webp 637w" sizes="55vw" width="637" height="850" alt="" loading="lazy" decoding="async"></figure>
+    <p class="cargo-credit">Photographs from the CCC gallery</p>
+  </div>
+</div>
+  </div>
+</section>
+<section class="band alt bay-band" aria-labelledby="bay-h">
+  <div class="wrap wide">
+    <div class="band-head" data-reveal><p class="eyebrow">Illustrative concept</p><h2 id="bay-h">Room made for each piece</h2><p class="bay-lead">Paintings, sculpture, antique furniture and delicate pieces each need their own protection. This concept shows one way specialty cargo could be arranged in a van. It does not show CCC's actual loading procedures, securement methods or van capacity.</p></div>
+    <div class="bay" data-bay>
+      <figure class="bay-photo"><img src="assets/img/van-loaded.webp" srcset="assets/img/van-loaded-s.webp 637w, assets/img/van-loaded.webp 637w" sizes="(max-width: 980px) 100vw, 520px" width="637" height="850" alt="A loaded van with its rear doors open" loading="lazy" decoding="async"><figcaption>A loaded CCC van. Photograph from the CCC gallery.</figcaption></figure>
+    </div>
+    <p class="bay-quote"><a class="btn" href="quote.html">Request a Quote &rarr;</a></p>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    <div class="band-head" data-reveal><p class="eyebrow">How Requests Are Reviewed</p><h2>Clear before anything moves</h2></div>
+    <div class="duo">
+      <div data-reveal><h3>Quote Information Needed</h3><p>Item description, dimensions, photos, pickup and delivery locations, ready-to-ship date, desired delivery timeframe, who pays, declared value, and special handling needs.</p></div>
+      <div data-reveal><h3>Handling &amp; Communication</h3><p>CCC prioritizes careful securement, reviewable written communication, proof-of-condition photos when applicable, and clear expectations before pickup and delivery.</p></div>
+    </div>
+    <div class="cta" data-reveal>
+  <h2>Ready to Send the Details?</h2>
+  <p>The quote request form is the fastest way to send CCC the information needed to review your shipment.</p>
+  <div class="actions"><a class="btn" href="quote.html">Start Quote Request &rarr;</a><a class="btn btn-line" href="contact.html">Contact CCC</a></div>
+</div>
+    <div class="aside-cta" data-reveal><div><h3>Contractor Driver Application</h3><p>Own a Sprinter or cargo vehicle and want to apply with CCC? Fill out the driver application and it will be sent to CCC for review.</p></div><a class="btn btn-line" href="driver-application.html">Apply as Driver &rarr;</a></div>
+  </div>
+</section>
+</main>
 <div class="disclosure">CCC is a brand managed by Corlan Cartage. Transport services are executed by third-party select carriers and independent contractors that have been carefully selected, including CCC Transport's own drivers.</div>
-<footer>
-  <div>CCC Transport &middot; <a href="tel:9202892253">920-289-2253</a> &middot; <a href="tel:9202892253">Dispatch: 920-289-2253</a> &middot; <a href="mailto:corlancartage@gmail.com">corlancartage@gmail.com</a></div>
+<footer class="foot">
+  <div class="foot-contact">Main Line: <a href="tel:9204505027">920-450-5027</a> (Text/WhatsApp) &middot; Dispatch: <a href="tel:9202892253">920-289-2253</a> &middot; Phone: <a href="tel:9202894222">920-289-4222</a> &middot; <a href="mailto:corlancartage@gmail.com">corlancartage@gmail.com</a></div>
+  <div class="foot-apps">CCC LogiTrack app: <a data-app-store="apple" data-location="logitrack_footer" href="https://apps.apple.com/us/app/ccc-logitrack/id6760766526" target="_blank" rel="noopener">App Store</a> &middot; <a data-app-store="google" data-location="logitrack_footer" href="https://play.google.com/store/apps/details?id=com.corlancartage&amp;referrer=utm_source%3Dccc_website%26utm_medium%3Dwebsite%26utm_campaign%3Dlogitrack_footer" target="_blank" rel="noopener">Google Play</a></div>
   <div class="footer-credit">Designed &amp; built by <span>Aimplify</span></div>
 </footer>
+<nav class="dock" aria-label="Quick actions"><a class="dock-main" href="quote.html">Get a Quote</a><a href="tel:9202892253">Call</a><a href="logitrack.html" data-appdock>Get the app</a></nav>
+<script src="upgrade.js" defer></script>
+<script src="fx.js" defer></script>
+<script type="module" src="3d/boot.js"></script>
 
 </body>
 </html>
