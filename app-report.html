@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LogiTrack app report | CCC Transport</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ee;color:#1b1a17;font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:1.75rem;margin:0 0 4px}h2{font-size:1.1rem;margin:36px 0 8px}
+p{margin:0 0 12px;max-width:65ch}.note{color:#5b574c;font-size:.9rem}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0}
+label{display:grid;gap:4px;font-size:.9rem}
+input,select,button{font:inherit;padding:9px 12px;border:1px solid #8c8676;border-radius:6px;background:#fff;color:inherit;min-width:0}
+button{background:#1b1a17;color:#fff;border-color:#1b1a17;cursor:pointer}
+:focus-visible{outline:3px solid #a87c1f;outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #d9d4c6;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+#status[data-error]{color:#9b1c1c}
+</style>
+</head>
+<body>
+<main>
+<h1>LogiTrack app report</h1>
+<p class="note">Page views and store button clicks on ccc-transport.com. Days follow Central Time.</p>
+<form id="f">
+<label>Report key<input id="key" type="password" autocomplete="off" required></label>
+<label>From<input id="from" type="date" required></label>
+<label>To<input id="to" type="date" required></label>
+<label>Page<select id="page"><option value="/logitrack">LogiTrack page</option><option value="/">Homepage</option><option value="*">All pages</option></select></label>
+<button>Show report</button>
+</form>
+<p id="which" class="note" hidden>Test numbers from a preview. These are kept apart from the live site.</p>
+<p id="status" role="status"></p>
+<div id="out"></div>
+</main>
+<script src="app-report.js"></script>
+</body>
+</html>
